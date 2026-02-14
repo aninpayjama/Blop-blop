@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>11 Months With My Aninpayjama ❤️</title>
+
+<style>
+body{
+margin:0;
+font-family:'Segoe UI',sans-serif;
+background:linear-gradient(135deg,#ff9ecf,#ffc3e6);
+text-align:center;
+color:white;
+overflow-x:hidden;
+}
+
+h1{margin-top:20px;}
+
+button{
+padding:10px 20px;
+border:none;
+border-radius:20px;
+background:white;
+color:#ff4da6;
+font-weight:bold;
+cursor:pointer;
+margin:8px;
+}
+
+.section{margin-top:50px;}
+
+#gameArea{
+position:relative;
+height:300px;
+border:2px dashed white;
+margin:20px;
+overflow:hidden;
+}
+
+.fallHeart{
+position:absolute;
+font-size:25px;
+cursor:pointer;
+}
+
+#noBtn{position:absolute;}
+
+.gallery img{
+width:120px;
+height:120px;
+border-radius:15px;
+margin:10px;
+object-fit:cover;
+}
+
+canvas{
+position:fixed;
+top:0;
+left:0;
+pointer-events:none;
+}
+</style>
+</head>
+
+<body>
+
+<h1>11 Months With My Aninpayjama 💖</h1>
+<h3 id="counter"></h3>
+
+<!-- MUSIC -->
+<audio autoplay loop>
+<source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mp3">
+</audio>
+
+<!-- GAME 1 -->
+<div class="section">
+<h2>Game 1 🧠</h2>
+<p>What is my favorite thing about you?</p>
+<button onclick="g1()">Your smile</button>
+<button onclick="g1()">Your attitude</button>
+<button onclick="g1()">Everything</button>
+<p id="g1r"></p>
+</div>
+
+<!-- GAME 2 -->
+<div class="section">
+<h2>Game 2 ❤️ Catch The Hearts</h2>
+<p>Score: <span id="score">0</span></p>
+<div id="gameArea"></div>
+</div>
+
+<!-- GAME 3 -->
+<div class="section">
+<h2>Game 3 💘</h2>
+<p>Who loves you the most?</p>
+<button onclick="g3()">Me</button>
+<button onclick="g3()">Your Cat</button>
+<button onclick="g3()">Your Best Friend</button>
+<p id="g3r"></p>
+</div>
+
+<!-- VALENTINE -->
+<div class="section" style="position:relative;height:200px;">
+<h2>Will you be my Valentine? 💍</h2>
+<button onclick="yes()">YES ❤️</button>
+<button id="noBtn" onmouseover="moveNo()">NO 😏</button>
+<p id="vr"></p>
+</div>
+
+<!-- GALLERY -->
+<div class="section gallery">
+<h2>Our Memories 📸</h2>
+<img src="https://via.placeholder.com/150">
+<img src="https://via.placeholder.com/150">
+<img src="https://via.placeholder.com/150">
+</div>
+
+<canvas id="confetti"></canvas>
+
+<script>
+
+/* LOVE COUNTER (8 FEB 2025) */
+let startDate=new Date("Feb 8, 2025 00:00:00").getTime();
+setInterval(function(){
+let now=new Date().getTime();
+let diff=now-startDate;
+let days=Math.floor(diff/(1000*60*60*24));
+document.getElementById("counter").innerHTML=
+days+" days of loving Aninpayjama ❤️";
+},1000);
+
+/* GAME 1 */
+function g1(){
+document.getElementById("g1r").innerHTML=
+"Correct answer is EVERYTHING 😌❤️";
+}
+
+/* GAME 2 */
+let score=0;
+let gameArea=document.getElementById("gameArea");
+
+function createHeart(){
+let h=document.createElement("div");
+h.classList.add("fallHeart");
+h.innerHTML="❤️";
+h.style.left=Math.random()*90+"%";
+h.style.top="0px";
+
+h.onclick=function(){
+score++;
+document.getElementById("score").innerText=score;
+h.remove();
+}
+
+gameArea.appendChild(h);
+
+let fall=setInterval(function(){
+let top=parseInt(h.style.top);
+h.style.top=(top+5)+"px";
+if(top>260){
+clearInterval(fall);
+h.remove();
+}
+},50);
+}
+
+setInterval(createHeart,1000);
+
+/* GAME 3 */
+function g3(){
+document.getElementById("g3r").innerHTML=
+"I KNOW IT WAS ME 😌❤️";
+}
+
+/* VALENTINE */
+function moveNo(){
+let btn=document.getElementById("noBtn");
+btn.style.top=Math.random()*150+"px";
+btn.style.left=Math.random()*200+"px";
+}
+
+function yes(){
+document.getElementById("vr").innerHTML=
+"You just made me the happiest person alive, Aninpayjama 💖✨";
+confetti();
+}
+
+/* CONFETTI */
+let canvas=document.getElementById("confetti");
+let ctx=canvas.getContext("2d");
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+
+function confetti(){
+for(let i=0;i<150;i++){
+ctx.fillStyle="hsl("+Math.random()*360+",100%,50%)";
+ctx.fillRect(Math.random()*canvas.width,
+Math.random()*canvas.height,5,5);
+}
+}
+
+</script>
+
+</body>
+</html>
